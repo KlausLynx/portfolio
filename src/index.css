@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 @theme {
   /* This creates a 'text-accent' utility automatically */
   --color-accent: var(--accent-color);
@@ -13,6 +12,15 @@
   --text-color: #F7F7F7;
   --accent-color: #00F0FF;
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  /* stops phones from auto-resizing text */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html {
+  /* Firefox scrollbar */
+  scrollbar-color: var(--accent-color) #1e1e2e;
+  scrollbar-width: thin;
 }
 
 html::-webkit-scrollbar {
@@ -27,20 +35,15 @@ html::-webkit-scrollbar-track {
 html::-webkit-scrollbar-thumb {
   background: var(--accent-color);
   border-radius: 10px;
-  height: 10px
 }
-
-
-
-
 
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  height: 100vh;
   margin: 0;
   box-sizing: border-box;
-  
-
+  /* old phones read this line... */
+  min-height: 100vh;
+  /* ...new phones override it with this one (fixes the browser address-bar jump) */
+  min-height: 100dvh;
 }
-
